@@ -36,7 +36,7 @@ function About() {
             </h2>
             <div className="mt-8 flex justify-center xl:justify-start">
               <a
-                href="https://drive.google.com/file/d/1NFxQw2O0I8NRsvIwPWTeXNsytA9dabEu/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1bYwcH4WFAF4WsbUi2XAF5JIHwM0FEemC/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block rounded-xl border-2 border-accentColor bg-accentColor/10 px-6 py-3 font-bold text-accentColor transition-all hover:scale-105 hover:bg-accentColor hover:text-white hover:shadow-lg hover:shadow-accentColor/40"
