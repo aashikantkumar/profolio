@@ -1,40 +1,57 @@
-import Tag from "./Tag";
-
 /* eslint-disable react/prop-types */
-function ProjectCard({ img, title, desc, tags, srcCode, demo }) {
+import Tag from "./Tag";
+export default function ProjectCard({
+  img,
+  title,
+  desc,
+  tags,
+  srcCode,
+  demo,
+  number,
+}) {
   return (
-    <div className="flex  max-w-xs cursor-pointer flex-col rounded-xl bg-articleBg text-textColor hover:shadow-lg">
-      <img src={img} className=" h-[160px] rounded-b-xl rounded-t-lg" alt="" />
-
-      <div className="flex flex-col gap-y-2 p-4">
-        <h2 className=" text-2xl font-semibold">{title}</h2>
-        <p className=" text-base font-medium">{desc}</p>
-        <div className="">
-          {tags.map((tag) => {
-            return <Tag key={tag} tagName={tag} />;
-          })}
+    <article className="paper-project">
+      <div className="paper-project-image">
+        <img
+          src={
+            img || `${import.meta.env.BASE_URL}illustrations/ink-landscape.webp`
+          }
+          alt={img ? `${title} project preview` : "Ink landscape illustration"}
+          loading="lazy"
+        />
+      </div>
+      <div className="paper-project-body">
+        <p className="paper-eyebrow">PROJECT / {number}</p>
+        <h2>{title}</h2>
+        <p>{desc}</p>
+        <div className="paper-tags" style={{ marginTop: 18 }}>
+          {tags.map((tag) => (
+            <Tag key={tag} tagName={tag} />
+          ))}
         </div>
-        <div className="space-x-2">
-          <a
-            href={srcCode}
-            className="  px-1 py-1 text-lg font-semibold underline  decoration-accentColor hover:bg-accentColor"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Source Code
-          </a>
-          <a
-            href={demo}
-            className=" px-1 py-1 text-lg font-semibold underline decoration-accentColor hover:border-2 hover:border-accentColor hover:no-underline  "
-            target="_blank"
-            rel="noreferrer"
-          >
-            Live Demo
-          </a>
+        <div className="paper-project-links">
+          {srcCode && (
+            <a
+              className="paper-text-link"
+              href={srcCode}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Source code ↗
+            </a>
+          )}
+          {demo && (
+            <a
+              className="paper-text-link"
+              href={demo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit project ↗
+            </a>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
-
-export default ProjectCard;

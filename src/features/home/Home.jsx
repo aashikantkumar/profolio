@@ -1,59 +1,70 @@
 import { Link } from "react-router-dom";
-import Illustration from "./Illustration";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-function Home() {
+import PageHeading from "../../components/PageHeading";
+const disciplines = [
+  [
+    "01",
+    "AI Agents",
+    "Exploring agents that use tools, work with context, and help solve real problems.",
+  ],
+  [
+    "02",
+    "Agentic Workflows",
+    "Connecting planning, memory, and action into thoughtful, useful systems.",
+  ],
+  [
+    "03",
+    "Full Stack Apps",
+    "Bringing interfaces, APIs, and databases together into complete web experiences.",
+  ],
+];
+export default function Home() {
   return (
     <HelmetProvider>
       <Helmet>
-        <title> Aashikant Kumar | Home</title>
+        <title>Aashikant Kumar | AI Agents & Full Stack Developer</title>
+        <meta
+          name="description"
+          content="A developer’s sketchbook: AI agents, agentic workflows, and full stack applications by Aashikant Kumar."
+        />
       </Helmet>
-
-      <div className="relative  flex  min-h-[75svh]  items-center overflow-hidden ">
-        <div className="absolute left-10 z-10   gap-y-0 text-[12rem] font-extrabold leading-none text-bgText max-sm:hidden">
-          <h1>I BUILD</h1>
-          <h1>Ideas</h1>
-        </div>
-        <div className="relative z-20 flex flex-col items-center gap-y-10 p-4 md:w-full md:flex-row md:items-center md:justify-between md:px-28">
+      <div id="portfolio-profile" tabIndex={-1}>
+        <div className="paper-home-intro">
           <div>
-            <h2 className="text-3xl font-bold text-[#eee] md:text-5xl  xl:text-8xl">
-              Aashikant Kumar
-            </h2>
-            <div className=" typewriter w-max">
-              <h2 className="text-xl font-bold text-[#eee] md:text-3xl ">
-                Full Stack Web Developer
-              </h2>
+            <PageHeading
+              eyebrow="01 / A DEVELOPER’S SKETCHBOOK"
+              title="Built with curiosity."
+              accent="Made for people."
+              description="I’m Aashikant, a student and developer exploring AI agents, agentic workflows, and the web. This is where my ideas become things you can use."
+            />
+            <div className="paper-actions">
+              <Link className="paper-action" to="/projects">
+                Explore my work <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="paper-text-link" to="/about">
+                Meet the person behind it <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            <Link to={`${"/projects"}`}>
-              <button className=" mt-10 bg-accentColor px-6 py-2.5 font-medium text-white md:px-9 md:text-xl xl:ml-16">
-                View Work
-              </button>
-            </Link>
-            <Link to={`${"/contact"}`}>
-              <button className=" ml-3 border-2 border-accentColor px-5 py-2 text-textColor md:ml-6 md:px-8 md:text-xl">
-                Contact Me
-              </button>
-            </Link>
           </div>
-          <Illustration />
+          <img
+            className="paper-home-art"
+            src={`${import.meta.env.BASE_URL}illustrations/ink-student.webp`}
+            alt="Ink illustration of a student building with a laptop"
+          />
         </div>
+        <div className="paper-discipline-grid">
+          {disciplines.map(([number, title, description]) => (
+            <article className="paper-discipline" key={number}>
+              <span>FIELD NOTE / {number}</span>
+              <h2>{title}</h2>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+        <p className="paper-home-note">
+          ALWAYS LEARNING. ALWAYS BUILDING. ALWAYS ASKING “WHAT IF?”
+        </p>
       </div>
     </HelmetProvider>
   );
-}
-
-export default Home;
-
-{
-  /* <Link
-className=" border-2 border-black px-4 py-3 font-medium   md:px-12 md:text-xl"
-to={`${"/projects"}`}
->
-View Work
-</Link>
-<Link
-className="  border-2 border-black px-4 py-3 font-medium   md:px-12 md:text-xl"
-to={`${"/contact"}`}
->
-Contact Me
-</Link> */
 }

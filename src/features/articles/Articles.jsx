@@ -1,48 +1,71 @@
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { useLoaderData, useRevalidator } from "react-router-dom";
 import ArticleCard from "./ArticleCard";
 import { getArticles } from "../../services/apiArticles";
-import { useLoaderData } from "react-router";
-
-function Articles() {
-  const articles = useLoaderData();
+import PageHeading from "../../components/PageHeading";
+export default function Articles() {
+  const { articles, failed } = useLoaderData();
+  const revalidator = useRevalidator();
   return (
     <HelmetProvider>
       <Helmet>
-        <title>aashikant kumar | Articles</title>
+        <title>Aashikant Kumar | Journal</title>
       </Helmet>
-      <div className="p-8">
-        <h1 className="pb-8 text-3xl font-semibold text-textColor">
-          Recent posts from{" "}
-          <a
-            className=" underline decoration-accentColor"
-            href="https://medium.com/@aashikantkumar2"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Medium
-          </a>
-        </h1>
-        <div className="grid gap-x-5 gap-y-5 md:grid-cols-2 xl:grid-cols-4">
-          {articles &&
-            articles.map((article) => {
-              return (
-                <ArticleCard
-                  key={article.id}
-                  url={article.url}
-                  image={article.image}
-                  title={article.title}
-                  desc={article.desc}
-                />
-              );
-            })}
+      <PageHeading
+        eyebrow="04 / NOTES FROM THE JOURNEY"
+        title="Things learned."
+        accent="Thoughts shared."
+        description="Notes, ideas, and discoveries from the world of building software. Recent writing from my Medium journal."
+      />
+      {articles.length ? (
+        <div className="paper-grid">
+          {articles.map((article) => (
+            <ArticleCard key={article.id} {...article} />
+          ))}
         </div>
-      </div>
+      ) : (
+        <section className="paper-empty">
+          <p className="paper-eyebrow">THE JOURNAL</p>
+          <h2>
+            {failed
+              ? "The journal is taking a moment."
+              : "The next story is on its way."}
+          </h2>
+          <p>
+            {failed
+              ? "I couldn’t load the latest posts right now. You can try again or read them directly on Medium."
+              : "No posts are available in the feed right now. You can visit my Medium profile for more."}
+          </p>
+          <div className="paper-actions">
+            {failed && (
+              <button
+                className="paper-action secondary"
+                disabled={revalidator.state === "loading"}
+                onClick={() => revalidator.revalidate()}
+              >
+                {revalidator.state === "loading" ? "Loading…" : "Try again"}
+              </button>
+            )}
+            <a
+              className="paper-text-link"
+              href="https://medium.com/@aashikantkumar2"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit my Medium ↗
+            </a>
+          </div>
+        </section>
+      )}
     </HelmetProvider>
   );
 }
+// Route loaders are intentionally exported alongside their page.
+// eslint-disable-next-line react-refresh/only-export-components
 export async function loader() {
-  const articles = await getArticles();
-  return articles;
+  try {
+    return { articles: await getArticles(), failed: false };
+  } catch {
+    return { articles: [], failed: true };
+  }
 }
-
-export default Articles;

@@ -1,63 +1,33 @@
-<br/>
-<p align="center">
-  <h3 align="center">VSCODE PORTFOLIO</h3>
+# Aashikant Kumar — A Developer’s Sketchbook
 
-  <p align="center">
-    A Visual Studio Code themed developer portfolio website built with React.js and Tailwind CSS.
-    <br/>
-    <br/>
-    <a href="https://github.com/aashikantkumar/profolio"><strong>Explore the Repo »</strong></a>
-    <br/>
-    <br/>
-    <a href="https://github.com/aashikantkumar/profolio/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/aashikantkumar/profolio/issues">Request Feature</a>
-  </p>
-</p>
+A React portfolio exploring AI agents, agentic workflows, and full stack development. The site uses original anime and ink-wash illustrations, warm paper surfaces, serif typography, and GSAP scroll choreography.
 
-![Forks](https://img.shields.io/github/forks/aashikantkumar/profolio?style=social)
-![Stargazers](https://img.shields.io/github/stars/aashikantkumar/profolio?style=social)
-![Issues](https://img.shields.io/github/issues/aashikantkumar/profolio)
+## Run locally
 
-## Table Of Contents
+```sh
+npm install
+npm run dev
+```
 
-* [About the Project](#about-the-project)
-* [Built With](#built-with)
-* [Getting Started](#getting-started)
-* [Authors](#authors)
+```sh
+npm run build
+npm run preview
+```
 
-## About The Project
+## Pages and appearance
 
-A highly interactive, Visual Studio Code themed developer portfolio designed to showcase projects, skills, and experience with a unique IDE-like aesthetic. It features multiple color themes, a working file explorer, and a fully-functional contact form.
+Home, Work, About, Journal, Code, Contact, and Appearance share the paper-and-ink design system in `src/paper-theme.css`. The three paper palettes persist in browser storage. The illustrated introduction lives in `src/features/home/InkIntro.jsx`; reduced-motion preferences show a static introduction.
 
-## Built With
+The Journal loads Medium posts through RSS2JSON. Code loads GitHub profile and repository data, with a contribution calendar. Remote feeds have bounded requests and recovery links when unavailable.
 
-* [React 19](https://react.dev/)
-* [Vite](https://vitejs.dev/)
-* [Tailwind CSS v4](https://tailwindcss.com/)
-* [EmailJS](https://www.emailjs.com/)
-* [React Hook Form](https://react-hook-form.com/)
-* [React Helmet Async](https://github.com/staylor/react-helmet-async)
+## Contact form
 
-## Getting Started
+Configure `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID`, and `VITE_EMAILJS_KEY` for your EmailJS service and template. Template field names are `name`, `email`, `subject`, and `textmessage`. The form preserves the message on delivery failure and resets after a successful response.
 
-To get a local copy up and running, follow these simple steps.
+## Artwork
 
-### Installation
+See `public/illustrations/CREDITS.md` for the original illustration briefs and reference. The previous experimental 3D room remains in the source tree with credits in `public/room/CREDITS.md`; it is not loaded by the current homepage.
 
-1. Clone the repo
-   ```sh
-   git clone https://github.com/aashikantkumar/profolio.git
-   ```
-2. Install NPM packages
-   ```sh
-   npm install
-   ```
-3. Run the development server
-   ```sh
-   npm run dev
-   ```
+## Stack
 
-## Authors
-
-* **Aashikant Kumar** - *Software Development Intern | CS & Business Systems student at IEM* - [GitHub Profile](https://github.com/aashikantkumar)
+React 18, Vite, Tailwind CSS 4, React Router, GSAP, React Hook Form, and EmailJS.

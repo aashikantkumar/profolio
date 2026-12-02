@@ -1,37 +1,37 @@
-import Chevron from "./icons/SourceControlIcon";
-import ErrorIcon from "./icons/ErrorIcon";
-import WarningIcon from "./icons/WarningIcon";
-import BellIcon from "./icons/BellIcon";
-import CheckIcon from "./icons/CheckIcon";
-import ReactIcon from "./icons/ReactIcon";
-
-function Footer() {
+import { Link } from "react-router-dom";
+export default function Footer() {
   return (
-    <div className="flex h-8 justify-between  bg-bottombarBg px-4 text-lg text-textColor max-sm:text-sm">
-      <div className="flex items-center gap-x-3">
-        <a
-          className="flex items-center hover:bg-bottombarHoverBg"
-          href="https://github.com/aashikantkumar"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Chevron />
-        </a>
-        <div className="flex cursor-pointer gap-x-1 hover:bg-bottombarHoverBg">
-          <ErrorIcon />
-          <WarningIcon />
+    <footer className="paper-footer">
+      <div className="paper-footer-invitation">
+        <p className="paper-eyebrow">THE NEXT CHAPTER</p>
+        <Link to="/contact">
+          Let’s make something <em>meaningful.</em>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      <div className="paper-footer-bottom">
+        <p>
+          © {new Date().getFullYear()} Aashikant Kumar
+          <span>Made with curiosity & a little imagination.</span>
+        </p>
+        <div>
+          <a
+            href="https://github.com/aashikantkumar"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/aashikant-kumar-89898627b/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <Link to="/settings">Appearance</Link>
         </div>
       </div>
-
-      <div className="flex items-center gap-x-3">
-        <ReactIcon />
-        <CheckIcon />
-        <div className=" cursor-pointer hover:bg-bottombarHoverBg">
-          <BellIcon />
-        </div>
-      </div>
-    </div>
+    </footer>
   );
 }
-
-export default Footer;
