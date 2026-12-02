@@ -19,7 +19,7 @@ export default function About() {
           <div className="paper-actions">
             <a
               className="paper-action"
-              href="https://drive.google.com/file/d/1NFxQw2O0I8NRsvIwPWTeXNsytA9dabEu/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1bYwcH4WFAF4WsbUi2XAF5JIHwM0FEemC/view?usp=sharing"
               target="_blank"
               rel="noreferrer"
             >
