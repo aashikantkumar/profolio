@@ -1,34 +1,33 @@
 import ProjectCard from "./ProjectCard";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { project } from "./project";
-function projects() {
+import PageHeading from "../../components/PageHeading";
+export default function Projects() {
   return (
     <HelmetProvider>
       <Helmet>
-        <title>aashikant kumar | Projects</title>
+        <title>Aashikant Kumar | Selected Work</title>
       </Helmet>
-      <div className=" bg-mainBg p-8">
-        <h1 className="pb-5 text-3xl text-textColor">
-          Stuff I&apos;ve Built So Far
-        </h1>
-        <div className=" grid gap-y-5 md:grid-cols-2 md:gap-x-5 xl:grid-cols-4">
-          {project.map((p) => {
-            return (
-              <ProjectCard
-                key={p.title}
-                title={p.title}
-                desc={p.description}
-                img={p.image}
-                srcCode={p.sourceCode}
-                demo={p.demo}
-                tags={p.tags}
-              />
-            );
-          })}
-        </div>
+      <PageHeading
+        eyebrow="02 / SELECTED WORK"
+        title="Ideas, brought"
+        accent="to life."
+        description="A collection of things I’ve built and contributed to. Different challenges, different tools, the same curiosity."
+      />
+      <div className="paper-grid">
+        {project.map((p, i) => (
+          <ProjectCard
+            key={p.title}
+            title={p.title}
+            desc={p.description}
+            img={p.image}
+            srcCode={p.sourceCode}
+            demo={p.demo}
+            tags={p.tags}
+            number={String(i + 1).padStart(2, "0")}
+          />
+        ))}
       </div>
     </HelmetProvider>
   );
 }
-
-export default projects;

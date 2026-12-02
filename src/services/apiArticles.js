@@ -9,7 +9,7 @@ function stripHtml(html) {
 
 export async function getArticles() {
   try {
-    const response = await axios.get(API_URL);
+    const response = await axios.get(API_URL, { timeout: 8000 });
     const items = response.data.items || [];
     return items.map((item) => ({
       id: item.guid,

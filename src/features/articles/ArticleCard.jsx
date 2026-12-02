@@ -1,24 +1,24 @@
 /* eslint-disable react/prop-types */
-function ArticleCard({ url, image, title, desc }) {
+export default function ArticleCard({ url, image, title, desc }) {
   return (
-    <a
-      href={url}
-      className="flex  max-w-xs cursor-pointer flex-col rounded-xl bg-articleBg  hover:shadow-lg"
-      target="_blank"
-      rel="noreferrer"
-    >
+    <a href={url} className="paper-article" target="_blank" rel="noreferrer">
       <img
-        src={image}
-        className=" h-[160px] rounded-b-xl rounded-t-lg "
+        src={
+          image || `${import.meta.env.BASE_URL}illustrations/ink-landscape.webp`
+        }
         alt=""
+        loading="lazy"
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src = `${
+            import.meta.env.BASE_URL
+          }illustrations/ink-landscape.webp`;
+        }}
       />
-
-      <div className="flex flex-col gap-y-2 p-4">
-        <h2 className=" text-2xl font-semibold text-accentColor">{title}</h2>
-        <p className=" text-base font-medium text-white">{desc}</p>
-      </div>
+      <span className="paper-eyebrow">FROM MY MEDIUM JOURNAL</span>
+      <h2>{title}</h2>
+      <p>{desc}</p>
+      <span className="paper-text-link">Read the story ↗</span>
     </a>
   );
 }
-
-export default ArticleCard;

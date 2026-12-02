@@ -54,7 +54,23 @@ const router = createBrowserRouter([
 function App() {
   return (
     <ThemeProvider>
-      <RouterProvider router={router} />
+      <RouterProvider
+        router={router}
+        fallbackElement={
+          <div className="paper-site">
+            <div
+              className="paper-main"
+              style={{ paddingTop: 80 }}
+              role="status"
+            >
+              <p className="paper-eyebrow">A DEVELOPER’S SKETCHBOOK</p>
+              <h1 className="paper-section-heading" style={{ marginTop: 25 }}>
+                Opening the next page…
+              </h1>
+            </div>
+          </div>
+        }
+      />
     </ThemeProvider>
   );
 }

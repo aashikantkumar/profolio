@@ -1,66 +1,80 @@
-/* eslint-disable react/prop-types */
-import ThemeCard from "./ThemeCard";
-import Dracula from "../../assets/images/dracula.png";
-import NightOwl from "../../assets/images/night-owl.png";
-import Github from "../../assets/images/github-dark.png";
-import Nord from "../../assets/images/nord.png";
-import Ayu from "../../assets/images/ayu.png";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-
-function Settings() {
-  const themeInfo = [
-    {
-      name: "Dracula",
-      publisher: "Dracula theme",
-      theme: "dracula",
-      img: Dracula,
-    },
-    {
-      name: "NightOwl",
-      publisher: "sarah.drasner",
-      theme: "nightOwl",
-      img: NightOwl,
-    },
-    {
-      name: "github",
-      publisher: "GitHub",
-      theme: "github",
-      img: Github,
-    },
-    {
-      name: "Nord",
-      publisher: "arcticicestudio",
-      theme: "nord",
-      img: Nord,
-    },
-    { name: "Ayu Mirage", publisher: "teabyii", theme: "ayuMirage", img: Ayu },
-    { name: "Ayu Dark", publisher: "teabyii", theme: "ayuDark", img: Ayu },
-  ];
-
+import { useTheme } from "../../context/ThemeContext";
+import PageHeading from "../../components/PageHeading";
+const palettes = [
+  {
+    id: "paper",
+    name: "Ivory ink",
+    description: "Warm paper, charcoal lettering, and a touch of terracotta.",
+    paper: "#eee6d7",
+    ink: "#8c4f3c",
+  },
+  {
+    id: "parchment",
+    name: "Old parchment",
+    description: "A sun-warmed page with deeper sepia and earthy ink.",
+    paper: "#e8dbc3",
+    ink: "#88452d",
+  },
+  {
+    id: "sage",
+    name: "Quiet garden",
+    description: "Soft botanical paper and calm, moss-colored accents.",
+    paper: "#e5e7dc",
+    ink: "#526645",
+  },
+];
+export default function Settings() {
+  const { theme, changeTheme } = useTheme();
   return (
     <HelmetProvider>
-      <div className="p-8">
-        <Helmet>
-          <title>aashikant kumar | Settings</title>
-        </Helmet>
-        <h2 className="text-3xl font-semibold text-textColor">Manage Themes</h2>
-        <div className="grid gap-5 pt-8 md:grid-cols-3 xl:grid-cols-4">
-          {themeInfo.map((th) => {
-            return (
-              <ThemeCard
-                key={th.name}
-                name={th.name}
-                img={th.img}
-                publisher={th.publisher}
-                theme={th.theme}
-              // changeTheme={changeTheme}
+      <Helmet>
+        <title>Aashikant Kumar | Appearance</title>
+      </Helmet>
+      <PageHeading
+        eyebrow="07 / MAKE YOURSELF AT HOME"
+        title="Choose your"
+        accent="paper & ink."
+        description="The same sketchbook, with a slightly different mood. Your chosen paper tone stays with you as you explore."
+      />
+      <div className="paper-palette-grid">
+        {palettes.map((palette) => (
+          <article
+            className="paper-palette"
+            data-selected={theme === palette.id}
+            key={palette.id}
+          >
+            <div
+              className="paper-palette-preview"
+              style={{ background: palette.paper, color: palette.ink }}
+              aria-hidden="true"
+            >
+              <img
+                src={`${
+                  import.meta.env.BASE_URL
+                }illustrations/ink-landscape.webp`}
+                alt=""
               />
-            );
-          })}
-        </div>
+              <span>ak.</span>
+            </div>
+            <h2>{palette.name}</h2>
+            <p>{palette.description}</p>
+            <button
+              className={`paper-action${
+                theme === palette.id ? "" : " secondary"
+              }`}
+              aria-pressed={theme === palette.id}
+              onClick={() => changeTheme(palette.id)}
+            >
+              {theme === palette.id ? "Selected ✓" : "Use this palette"}
+            </button>
+          </article>
+        ))}
       </div>
+      <p className="paper-home-note" role="status">
+        CURRENT PALETTE:{" "}
+        {palettes.find((palette) => palette.id === theme)?.name.toUpperCase()}
+      </p>
     </HelmetProvider>
   );
 }
-
-export default Settings;

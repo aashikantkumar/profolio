@@ -1,177 +1,140 @@
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import ContactSocials from "./ContactSocials";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import emailjs from "@emailjs/browser";
-import { useRef } from "react";
-
-function Contact() {
-  const form = useForm({
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      textmessage: "",
-    },
-  });
-
-  const formData = useRef();
+import PageHeading from "../../components/PageHeading";
+import ContactSocials from "./ContactSocials";
+export default function Contact() {
+  const formRef = useRef(null);
+  const [status, setStatus] = useState("");
   const {
     register,
     handleSubmit,
-    formState: { errors },
     reset,
-  } = form;
-
-  const sendEmail = () => {
-    emailjs
-      .sendForm(
-        `${import.meta.env.VITE_SERVICE_ID}`,
-        `${import.meta.env.VITE_TEMPLATE_ID}`,
-        formData.current,
-        `${import.meta.env.VITE_EMAILJS_KEY}`,
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-        },
-        (error) => {
-          console.log(error.text);
-        },
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: { name: "", email: "", subject: "", textmessage: "" },
+  });
+  async function sendEmail() {
+    setStatus("");
+    const { VITE_SERVICE_ID, VITE_TEMPLATE_ID, VITE_EMAILJS_KEY } = import.meta
+      .env;
+    if (!VITE_SERVICE_ID || !VITE_TEMPLATE_ID || !VITE_EMAILJS_KEY) {
+      setStatus(
+        "The form is currently unavailable. Please reach me using the email link.",
       );
-    reset();
-    alert("Mail Sent😁.Thankyou for Contacting.");
-  };
-
+      return;
+    }
+    try {
+      await emailjs.sendForm(
+        VITE_SERVICE_ID,
+        VITE_TEMPLATE_ID,
+        formRef.current,
+        VITE_EMAILJS_KEY,
+      );
+      reset();
+      setStatus(
+        "Thank you. Your message has been sent — I’ll get back to you soon.",
+      );
+    } catch {
+      setStatus(
+        "Your message couldn’t be sent. Your text is still here; please try again or use the email link.",
+      );
+    }
+  }
+  const fields = [
+    ["name", "Your name", "text"],
+    ["email", "Email address", "email"],
+    ["subject", "What’s on your mind?", "text"],
+  ];
   return (
     <HelmetProvider>
       <Helmet>
         <title>Aashikant Kumar | Contact</title>
       </Helmet>
-      <div className="flex w-full flex-col gap-x-8 gap-y-8 bg-mainBg px-8 pt-5 xl:flex-row xl:divide-x-2 xl:divide-accentColor">
-        <div className="xl:w-1/2 ">
-          <ContactSocials />
-        </div>
-        <div className="flex flex-col xl:w-1/2  xl:pl-10">
-          <p className="text-3xl text-textColor">Or Fill Out This Form</p>
-          <form
-            ref={formData}
-            className="space-y-4 pt-5 text-textColor"
-            onSubmit={handleSubmit(sendEmail)}
+      <PageHeading
+        eyebrow="06 / SAY HELLO"
+        title="Good things start"
+        accent="with a conversation."
+        description="An idea, a collaboration, a question, or just a hello. I’d love to hear what you’re thinking."
+      />
+      <div className="paper-contact-grid">
+        <ContactSocials />
+        <form
+          ref={formRef}
+          className="paper-form"
+          onSubmit={handleSubmit(sendEmail)}
+        >
+          <h2 className="paper-section-heading">Leave a little note.</h2>
+          {fields.map(([name, label, type]) => (
+            <div className="paper-field" key={name}>
+              <label htmlFor={name}>{label}</label>
+              <input
+                id={name}
+                type={type}
+                autoComplete={
+                  name === "name" ? "name" : name === "email" ? "email" : "off"
+                }
+                aria-invalid={!!errors[name]}
+                aria-describedby={errors[name] ? `${name}-error` : undefined}
+                {...register(name, {
+                  required:
+                    name === "subject"
+                      ? "Please add a subject."
+                      : `${label} is required.`,
+                  validate: (value) =>
+                    value.trim().length > 0 || "Please enter a value.",
+                  ...(name === "email"
+                    ? {
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Please enter a valid email address.",
+                        },
+                      }
+                    : {}),
+                })}
+              />
+              {errors[name] && (
+                <span className="paper-form-error" id={`${name}-error`}>
+                  {errors[name].message}
+                </span>
+              )}
+            </div>
+          ))}
+          <div className="paper-field">
+            <label htmlFor="textmessage">Your message</label>
+            <textarea
+              id="textmessage"
+              rows="5"
+              aria-invalid={!!errors.textmessage}
+              aria-describedby={
+                errors.textmessage ? "textmessage-error" : undefined
+              }
+              {...register("textmessage", {
+                required: "Please write a message.",
+                validate: (value) =>
+                  value.trim().length >= 5 ||
+                  "Please write at least 5 characters.",
+              })}
+            />
+            {errors.textmessage && (
+              <span className="paper-form-error" id="textmessage-error">
+                {errors.textmessage.message}
+              </span>
+            )}
+          </div>
+          <button
+            className="paper-action"
+            type="submit"
+            disabled={isSubmitting}
           >
-            <div className="flex flex-col  ">
-              <label
-                className="text-base font-semibold  md:text-lg"
-                htmlFor="name"
-              >
-                NAME
-              </label>
-              <input
-                className="input "
-                name="name"
-                type="text"
-                id="name"
-                {...register("name", {
-                  required: { value: true, message: "Name is required" },
-                })}
-              />
-              <p className="error text-sm text-red-600">
-                {errors.name?.message}{" "}
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <label
-                className="text-base font-semibold md:text-lg"
-                htmlFor="email"
-              >
-                EMAIL
-              </label>
-              <input
-                className="input"
-                type="email"
-                id="email"
-                name="email"
-                {...register("email", {
-                  pattern: {
-                    value:
-                      /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
-                    message: "Invalid email format",
-                  },
-                  required: {
-                    value: true,
-                    message: "Email is required",
-                  },
-                })}
-              />
-              <p className="error text-sm text-red-600">
-                {errors.email?.message}{" "}
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <label
-                className="text-base font-semibold md:text-lg"
-                htmlFor="subject"
-              >
-                SUBJECT
-              </label>
-              <input
-                className="input"
-                type="text"
-                name="subject"
-                id="subject"
-                {...register("subject", {
-                  required: {
-                    value: true,
-                    message: "Subject is required",
-                  },
-                })}
-              />
-              <p className="error text-sm text-red-600">
-                {errors.subject?.message}{" "}
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <label
-                className="text-base font-semibold md:text-lg"
-                htmlFor="textmessage"
-              >
-                MESSAGE
-              </label>
-              <textarea
-                className="w-full  bg-articleBg p-2  text-xl focus:border-accentColor focus:outline-none focus:ring-1 focus:ring-accentColor"
-                id="textmessage"
-                name="textmessage"
-                cols="30"
-                rows="6"
-                {...register("textmessage", {
-                  required: {
-                    value: true,
-                    message: "Message is required",
-                  },
-                  validate: {
-                    isLessThanfiveChar: (fieldValue) => {
-                      return (
-                        fieldValue.length > 4 ||
-                        "Should be of minimum 5 characters"
-                      );
-                    },
-                  },
-                })}
-              ></textarea>
-              <p className="error text-sm text-red-600">
-                {errors.textmessage?.message}{" "}
-              </p>
-            </div>
-            <button
-              type="submit"
-              className=" bg-accentColor px-6 py-1 text-lg font-medium text-black"
-            >
-              Submit
-            </button>
-          </form>
-        </div>
+            {isSubmitting ? "Sending your note…" : "Send message ↗"}
+          </button>
+          <p className="paper-form-status" role="status" aria-live="polite">
+            {status}
+          </p>
+        </form>
       </div>
     </HelmetProvider>
   );
 }
-
-export default Contact;

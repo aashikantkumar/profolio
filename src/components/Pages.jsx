@@ -1,15 +1,15 @@
-import { Outlet } from "react-router-dom";
-import Tabs from "./Tabs";
-
-function Pages() {
+import { Outlet, useLocation, useNavigation } from "react-router-dom";
+export default function Pages() {
+  const { pathname } = useLocation();
+  const { state } = useNavigation();
   return (
-    <div className=" w-full overflow-x-auto bg-mainBg">
-      <Tabs />
-      <section className="min-h-[85vh]  bg-mainBg">
+    <main className="paper-main" id="page-content" tabIndex={-1}>
+      <div className="paper-navigation-status" role="status">
+        {state === "loading" ? "Turning the page…" : ""}
+      </div>
+      <div className="paper-page-content" key={pathname}>
         <Outlet />
-      </section>
-    </div>
+      </div>
+    </main>
   );
 }
-
-export default Pages;

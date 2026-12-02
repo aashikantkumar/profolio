@@ -1,79 +1,123 @@
 import RepoCard from "./RepoCard";
 import ActivityCalendar from "react-github-calendar";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { useLoaderData, useRevalidator } from "react-router-dom";
 import { getUser } from "../../services/apiGithub";
-import { useLoaderData } from "react-router";
-
-function Github() {
-  const [user, repos] = useLoaderData();
-  const repoInfo = repos.filter((r) => r.stargazers_count > 0);
-  const theme = {
-    dark: ["#161B22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-  };
-
+import PageHeading from "../../components/PageHeading";
+const contributionColors = [
+  "#e4dccb",
+  "#c7b49a",
+  "#b58b69",
+  "#97654b",
+  "#754431",
+];
+export default function Github() {
+  const data = useLoaderData();
+  const revalidator = useRevalidator();
+  const [user, repos] = data || [null, []];
+  const featured = repos.filter((repo) => repo.stargazers_count > 0);
   return (
     <HelmetProvider>
       <Helmet>
-        <title>aashikant kumar | Github</title>
+        <title>Aashikant Kumar | Code & Contributions</title>
       </Helmet>
-      <div className="space-y-8 bg-mainBg p-4 md:p-8">
-        <div className="flex h-24 max-w-full items-center justify-center gap-x-5 divide-x-2 divide-accentColor  rounded-lg bg-articleBg">
-          <div className="flex items-center justify-center gap-x-2 divide-x-2  divide-accentColor ">
-            <span>
-              <img
-                width={60}
-                height={60}
-                className="  rounded-full"
-                src={user ? user.avatar_url : "Not found"}
-                alt=""
+      <PageHeading
+        eyebrow="05 / BEHIND THE SCENES"
+        title="A little code,"
+        accent="every day."
+        description="Experiments, repositories, and the small steps that add up. A look at my work on GitHub."
+      />
+      {user ? (
+        <>
+          <section className="paper-github-profile">
+            <img src={user.avatar_url} alt="" width="70" height="70" />
+            <div>
+              <h2>{user.login}</h2>
+              <p>
+                {user.public_repos} public repositories
+                {user.bio ? ` · ${user.bio}` : ""}
+              </p>
+            </div>
+            <a
+              className="paper-text-link"
+              href={user.html_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View profile ↗
+            </a>
+          </section>
+          <div className="paper-grid">
+            {featured.map((repo) => (
+              <RepoCard
+                key={repo.id}
+                name={repo.name}
+                desc={repo.description}
+                url={repo.html_url}
+                homepage={repo.homepage}
               />
-            </span>
-            <h2 className="pl-2 text-lg font-medium text-textColor   md:text-2xl">
-              {user.login}
-            </h2>
+            ))}
           </div>
-          <div className="pl-2">
-            <h2 className=" text-lg  font-medium text-textColor md:text-2xl">
-              {user ? user.public_repos : 20} Repos
+          {!featured.length && (
+            <p className="paper-lead">
+              Explore my repositories directly on GitHub to see what I’m
+              building.
+            </p>
+          )}
+          <section className="paper-calendar">
+            <h2 className="paper-section-heading">
+              The practice of showing up.
             </h2>
+            <div>
+              <ActivityCalendar
+                username="aashikantkumar"
+                fontSize={13}
+                theme={{ light: contributionColors, dark: contributionColors }}
+                hideColorLegend
+              />
+            </div>
+            <a
+              className="paper-text-link"
+              style={{ marginTop: 20 }}
+              href="https://github.com/aashikantkumar"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View contributions on GitHub ↗
+            </a>
+          </section>
+        </>
+      ) : (
+        <section className="paper-empty">
+          <p className="paper-eyebrow">A SMALL INTERRUPTION</p>
+          <h2>The code is still there.</h2>
+          <p>
+            GitHub’s data couldn’t be loaded right now. You can retry, or
+            explore my repositories directly.
+          </p>
+          <div className="paper-actions">
+            <button
+              className="paper-action secondary"
+              onClick={() => revalidator.revalidate()}
+              disabled={revalidator.state === "loading"}
+            >
+              {revalidator.state === "loading" ? "Loading…" : "Try again"}
+            </button>
+            <a
+              className="paper-text-link"
+              href="https://github.com/aashikantkumar"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open GitHub ↗
+            </a>
           </div>
-          <div className="hidden pl-2 text-textColor   md:block ">
-            <h2 className="md:text-2xl">
-              {user ? user.bio : "I love writing frontend."}
-            </h2>
-          </div>
-        </div>
-        <div className="grid gap-x-5 gap-y-5 md:grid-cols-2 xl:grid-cols-4">
-          {repoInfo &&
-            repoInfo.map((r) => {
-              return (
-                <RepoCard
-                  key={r.id}
-                  name={r.name}
-                  desc={r.description}
-                  url={r.html_url}
-                  homepage={r.homepage}
-                />
-              );
-            })}
-        </div>
-        <div className="h-full w-full  text-textColor">
-          <ActivityCalendar
-            username="aashikant kumar"
-            fontSize={17}
-            theme={theme}
-            hideColorLegend
-            hideMonthLabels
-          />
-        </div>
-      </div>
+        </section>
+      )}
     </HelmetProvider>
   );
 }
-
+// eslint-disable-next-line react-refresh/only-export-components
 export async function loader() {
-  const github = getUser();
-  return github;
+  return await getUser();
 }
-
-export default Github;
